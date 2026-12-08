@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mend3d | Free 3D-printed stethoscopes</title>
+<meta name="description" content="Free 3D-printed stethoscopes for clinics in medically underserved areas, from Mend3d.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+<style>
+:root{--orange:#ef9045;--rust:#c2500c;--navy:#0a2240;--text:#3b4655;--line:#d9dfe6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--top,100px)}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{color:var(--navy);line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(32px,3.6vw,46px);font-weight:800;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700}
+img,video{display:block;width:100%}
+a{color:var(--rust);font-weight:600}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.in{width:min(1160px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(60px,7vw,100px)}
+.lede{margin-top:12px;max-width:62ch}
+.i{display:block;width:56px;height:56px;margin-top:-6px;color:var(--navy)}
+.btn{display:inline-block;padding:14px 26px;border-radius:4px;background:var(--rust);color:#fff;font-weight:700;line-height:1.3;text-decoration:none}
+.btn:hover{background:#9c3f08}
+
+/* header */
+.bar{background:var(--navy);font-size:15px}
+.bar .in{display:flex;justify-content:flex-end;gap:28px}
+.bar a{padding-block:8px;color:#fff;text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:28px;height:84px}
+.logo{color:var(--navy);line-height:1.15;text-decoration:none;flex:none}
+.logo b{display:block;font-size:32px;font-weight:800;letter-spacing:-.03em}
+.top ul{display:flex;gap:4px}
+.top li{flex:none}
+.top li a{display:block;padding:10px 12px;color:var(--navy);font-size:16px;text-decoration:none}
+.top li a:hover{color:var(--rust)}
+.top .btn{padding:12px 20px;font-size:16px;flex:none}
+
+/* hero: the panel sits on the grass, clear of everyone's face */
+.photo{height:clamp(400px,35vw,560px);object-fit:cover;object-position:50% 50%}
+.open{display:grid;grid-template-columns:600px 1fr;gap:56px}
+.panel{position:relative;margin-top:-90px;padding:36px 48px 44px;background:var(--navy);color:#e4eaf1}
+.panel h1{color:#fff}
+.panel p{margin:16px 0 26px;font-size:18px}
+.panel .btn{background:var(--orange);color:var(--navy)}
+.panel .btn:hover{background:#fff}
+.panel .plain{margin-left:22px;color:#fff;white-space:nowrap}
+.proof{display:grid;gap:20px;align-content:center;padding-block:32px}
+.proof li{line-height:1.45}
+.proof li+li{padding-top:20px;border-top:1px solid var(--line)}
+.proof b{color:var(--navy)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px;margin-top:44px}
+.stats div{display:flex;flex-direction:column}
+.stats dd{order:-1;font-size:64px;font-weight:800;line-height:1.1;color:var(--navy);letter-spacing:-.02em}
+.stats dt{margin-top:6px;max-width:30ch;text-wrap:balance}
+
+/* Scroll scene: the script plays img/fly (img/fly-tall on phones) as you scroll, like scrubbing a video.
+   Without the script, or with reduced motion on, it is a plain static section. */
+.scene{background:#000;color:#f5f5f7}
+.stage{padding:110px 20px;text-align:center}
+.t0{font-size:clamp(40px,6vw,88px);font-weight:700;line-height:1.05;letter-spacing:-.04em;color:#f5f5f7;max-width:14ch;margin-inline:auto}
+.beat{margin-top:18px;font-size:clamp(20px,2vw,28px);font-weight:600;line-height:1.25;letter-spacing:-.015em;color:#b0b0b5}
+.beat b{color:#f5f5f7;font-weight:600}
+.num{display:block;font-size:clamp(88px,11vw,168px);font-weight:700;line-height:.95;letter-spacing:-.06em}
+.stage canvas{display:none}
+.still{width:min(620px,100%);margin-inline:auto}
+.cap{font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.015em;color:#f5f5f7}
+.scene .stats{width:min(1080px,100%);margin:44px auto 0;text-align:left}
+.scene .stats dd{font-size:clamp(40px,min(5vw,9vh),72px);font-weight:700;line-height:1.05;letter-spacing:-.04em;color:#f5f5f7}
+.scene .stats dt{color:#a1a1a6;font-size:16px;line-height:1.4;max-width:24ch}
+.live .scene{position:relative;height:1200vh}
+.live #impact{position:absolute;bottom:0;height:calc(100svh - var(--top,85px))} /* the Impact link lands on the numbers */
+.live .stage{--d:calc(100svh - var(--top,85px));position:sticky;top:var(--top,85px);height:var(--d);padding:0;overflow:hidden}
+.live .still{display:none}
+.live .stage canvas{display:block;position:absolute;left:50%;top:50%;height:var(--d);translate:-50% -50%;will-change:transform;-webkit-mask:linear-gradient(90deg,#0000,#000 7% 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7% 93%,#0000)}
+.live .stage>:not(canvas){position:absolute}
+.live .t0{inset:8% 20px auto}
+.live .beat{top:56%;left:max(5vw,50% - 580px);translate:0 -50%;width:min(290px,24vw);margin:0;text-align:left;text-shadow:0 0 24px #000,0 0 8px #000}
+.live .beat.r{left:auto;right:max(5vw,50% - 580px)}
+.live .cap{inset:4% 20px auto}
+.live .scene .stats{inset:0;width:min(1080px,90vw);margin:auto;padding:13vh 0 6vh;grid-template:repeat(3,auto)/1fr 400px 1fr;gap:2vh 0;align-content:space-evenly}
+.live .stats div:nth-child(-n+3){grid-column:1}
+.live .stats div:nth-child(n+4){grid-column:3}
+.live .stats div:nth-child(3n+1){grid-row:1}.live .stats div:nth-child(3n+2){grid-row:2}.live .stats div:nth-child(3n){grid-row:3}
+
+#stethoscope{background:#f5f5f7}
+#stethoscope h2{font-size:clamp(34px,4.6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.06;text-align:center}
+#stethoscope .split{display:block;margin-top:0}
+#stethoscope .split>img{width:min(920px,100%);margin:0 auto}
+#stethoscope .feats{max-width:960px;margin-inline:auto}
+.rise{opacity:0;transform:translateY(32px);transition:opacity 1s cubic-bezier(.28,.11,.32,1),transform 1s cubic-bezier(.28,.11,.32,1)}
+.rise.on{opacity:1;transform:none}
+
+.donate{background:var(--navy);color:#cbd5e0}
+.donate h2,.donate .list b{color:#fff}
+.donate p{max-width:48ch}
+.donate .lede{margin-bottom:28px;font-size:18px}
+.donate .btn{background:var(--orange);color:var(--navy)}
+.donate .btn:hover{background:#fff}
+.donate .list{margin:0;border-color:var(--orange)}
+.donate .list li{border-color:rgba(255,255,255,.22)}
+.acts{display:flex;gap:10px;flex:none}
+.top .ghost{background:none;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.top .ghost:hover{background:var(--navy);color:#fff}
+
+.kit{background:#f6f3ef}
+.split{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:center;margin-top:40px}
+.kit img{mix-blend-mode:multiply}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:40px 36px}
+.feats>div{display:grid;grid-template-columns:56px 1fr;gap:14px}
+.feats h3{margin-bottom:6px}
+.feats p{font-size:16px}
+.spec{display:grid;grid-template-columns:repeat(3,1fr) 1.7fr;gap:32px;margin-top:56px;padding-top:28px;border-top:2px solid var(--navy);font-size:16px}
+.spec dt{font-weight:700;color:var(--navy)}
+
+.docs{display:grid;grid-template-columns:44% 1fr;background:var(--navy);color:#dbe3ec}
+.docs>img{height:100%;object-fit:cover;object-position:40% 50%}
+.docs>div{align-self:center;max-width:720px;padding:clamp(48px,6vw,92px) clamp(20px,5vw,72px)}
+.docs h2{color:#fff}
+.docs .note{margin-top:32px;font-size:15px}
+.docs a{color:#fff}
+.docs figure{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.28)}
+.docs blockquote{font-size:20px;line-height:1.45;color:#fff}
+.docs figcaption{margin-top:8px;font-size:16px}
+
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px;margin-top:36px}
+.tiles figure{display:flex;flex-direction:column}
+.tiles a{display:block;position:relative;aspect-ratio:4/5;overflow:hidden}
+.tiles .wide a{aspect-ratio:3/2}
+.tiles img{position:absolute;inset:0;height:100%;object-fit:cover}
+.tiles .film{grid-area:span 2/span 2}
+.tiles video{flex:1;height:0;object-fit:cover;background:var(--navy)}
+.tiles figcaption{padding-top:10px;font-size:16px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px}
+.cards img{aspect-ratio:5/6;object-fit:cover}
+.cards .place{margin:16px 0 2px;color:var(--rust);font-weight:600;font-size:16px}
+.cards h3+p{margin-top:8px;font-size:16px}
+.credit{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.credit img{width:210px}
+.kit .cards img{mix-blend-mode:normal}
+
+.two{display:grid;grid-template-columns:1fr 1.5fr;gap:72px}
+.list{margin:22px 0;border-top:2px solid var(--navy)}
+.list li{padding-block:15px;border-bottom:1px solid var(--line)}
+.list b{color:var(--navy)}
+.list .row{display:flex;justify-content:space-between;gap:16px}
+.list .row span{color:var(--rust);font-weight:600;text-align:right;flex:none}
+
+.ask{background:var(--orange);color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:40px 0 44px}
+.steps{counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;margin-bottom:8px;font-size:44px;font-weight:800;line-height:1;color:var(--navy)}
+.steps h3{margin-bottom:6px}
+.ask .btn{background:var(--navy)}
+.ask .btn:hover{background:#000}
+.ask .tel{margin-left:24px;color:var(--navy);white-space:nowrap}
+footer{background:var(--navy);color:#cbd5e0;font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px;padding-block:44px}
+footer p{max-width:56ch}
+footer b,footer a{color:#fff}
+
+@media(max-width:1080px){
+ .top .in{flex-wrap:wrap;height:auto;gap:0 20px;padding-top:12px}
+ .top nav{order:3;width:calc(100% + 40px);margin:8px -20px 0;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+ .top ul{padding-inline:8px;justify-content:space-between}
+ .top li a:focus-visible{outline-offset:-4px}
+ html{scroll-padding-top:var(--top,126px)}
+ .open{grid-template-columns:1fr;gap:0}
+ .split,.two{grid-template-columns:1fr;gap:44px}
+ .spec{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ body{font-size:16px}
+ .bar{display:none}
+ .logo b{font-size:25px}
+ .top .in{column-gap:8px}.top .btn{padding:11px 10px;font-size:13px}
+ .photo{height:310px}
+ .panel{margin:0 -20px;padding:32px 20px 36px}
+ .panel .plain,.ask .tel{display:block;margin:18px 0 0}
+ .stats{grid-template-columns:1fr 1fr;gap:36px 20px}.stats dd{font-size:46px}
+ .feats,.cards,.steps,.docs{grid-template-columns:1fr}
+ .docs>img{height:300px}
+ .tiles{grid-template-columns:1fr 1fr;gap:20px 12px}.tiles .film{grid-area:auto}.tiles .film,.tiles .wide{grid-column:1/-1}.tiles video{flex:none;height:auto;aspect-ratio:16/9}
+ .credit{flex-direction:column;align-items:flex-start}
+ .spec{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:1080px){.live .scene .stats{grid-template-columns:1fr 34vw 1fr}}
+@media(max-width:700px){.top .ghost{display:none}}
+@media(max-width:700px),(max-aspect-ratio:5/4){
+ .live .t0{inset:7% 20px auto}
+ .live .beat,.live .beat.r{inset:auto 0 0;width:auto;translate:none;padding:110px 28px 9%;text-align:center;text-wrap:balance;background:linear-gradient(#0000,#000 100px)}
+ .live .cap{inset:3% 20px auto}
+ .live .scene .stats{inset:auto 20px 4%;width:auto;max-width:560px;margin:0 auto;padding:0;grid-template:none/1fr 1fr;gap:12px 20px}
+ .live .stats div:nth-child(n+4){grid-column:2}
+ .live .scene .stats dd{font-size:clamp(28px,5vh,40px)}
+ .live .scene .stats dt{margin-top:2px;font-size:14px;line-height:1.3}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- Icons: Health Icons (healthicons.org) by Resolve to Save Lives, MIT -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="scope" viewBox="0 0 48 48"><path fill="currentColor" d="m21.263 7.453l-1.49.848l-1.22-2.187l-2.63 1.444l1.242 2.227l-1.508.858l1.06 1.839a2.98 2.98 0 0 0-.252 3.368l.596 1.024c-2.754 1.585-4.874 3.478-6.06 5.831c-1.142 2.27-1.359 4.851-.597 7.779A9.98 9.98 0 0 0 7 38a10 10 0 0 0 .832 4H40a1 1 0 1 0 0-2H26.8a10.05 10.05 0 0 0-.766-6.293l12.042-6.786l-.992-1.736l-12.08 6.807l.992 1.736l-6.514 3.671l-.992-1.736l6.508-3.668A9.99 9.99 0 0 0 17 28c-1.752 0-3.4.45-4.831 1.242c-.442-2.211-.18-4.053.619-5.637c.948-1.882 2.715-3.528 5.278-5.002l2.922 5.024a3.023 3.023 0 0 0 4.11 1.101l.668-.382l.609 1.177l2.674-1.362l-.677-1.309l.848-.486a2.977 2.977 0 0 0 1.095-4.085l-4.523-7.777a3.025 3.025 0 0 0-3.549-1.352z"/></symbol>
+<symbol id="ear" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M12.154 18c0-6.075 5.304-11 11.846-11s11.846 4.925 11.846 11c0 3.807-2.082 7.163-5.25 9.139c-2.689 1.676-5.52 4.315-5.52 7.772V35c0 3.314-2.892 6-6.46 6c-3.57 0-6.462-2.686-6.462-6v-2H10v2c0 4.418 3.857 8 8.615 8s8.616-3.582 8.616-8v-.089c0-2.404 2.013-4.52 4.565-6.112C35.536 26.467 38 22.501 38 18c0-7.18-6.268-13-14-13s-14 5.82-14 13zM23 14c-1.948 0-3.528 1.315-3.911 3.02h.028c.813.042 1.918.158 3.038.464c1.111.304 2.312.816 3.247 1.697c.964.909 1.598 2.169 1.598 3.827q0 .045-.004.09c-.146 1.61-.54 2.84-1.137 3.762c-.606.937-1.386 1.503-2.202 1.824c-.798.314-1.598.382-2.249.382c-.327 0-.629-.018-.878-.033l-.099-.007l-.3-.018l-.041.077a6 6 0 0 0-.277.674c-.064.174-.137.374-.233.614c-.21.525-.511 1.178-1.017 1.7c-.544.559-1.284.927-2.252.927c-.838 0-1.532-.192-2.076-.565a2.74 2.74 0 0 1-1.031-1.34A3.5 3.5 0 0 1 13 29.891a4 4 0 0 1 .04-.546l.003-.014l.001-.005v-.003c0-.001 0-.002.984.178l.984.179v-.003l.001-.003v-.003v.003l-.004.038a1.7 1.7 0 0 0 .073.695a.74.74 0 0 0 .281.376c.14.096.417.216.948.216c.402 0 .632-.131.817-.321c.221-.228.405-.574.595-1.049c.046-.115.097-.253.152-.401c.13-.35.282-.76.436-1.058q.05-.1.12-.213c.556-1.423 1.417-3.915 1.069-4.958c-.233-.698-.682-1.396-1.096-1.943c-.504-.422-.888-.83-1.12-1.318c-.286-.604-.285-1.235-.284-1.815v-.103c0-3.248 2.721-5.82 6-5.82s6 2.572 6 5.82h-2c0-2.075-1.756-3.82-4-3.82m-2.808 14.92l-.009.01z" clip-rule="evenodd"/></symbol>
+<symbol id="wipes" viewBox="0 0 48 48"><g fill="currentColor"><path d="M26.423 8.885a1 1 0 1 0-1.846-.77l-2.5 6a1 1 0 1 0 1.846.77z"/><path fill-rule="evenodd" d="M31.93 5.368a1 1 0 0 0-.516-1.278l-.003-.002l-.006-.002l-.016-.007a7 7 0 0 0-.258-.109a16 16 0 0 0-3.149-.893c-1.89-.326-4.456-.375-6.528 1.085c-2.225 1.323-3.9 1.169-4.987.773a4.8 4.8 0 0 1-1.304-.722a4 4 0 0 1-.396-.356l-.012-.013a1 1 0 0 0-1.71.95l3.217 10.487C15.467 15.768 15 16.361 15 17c0 1.657 3.134 3 7 3s7-1.343 7-3c0-.58-.385-1.123-1.052-1.582zm-9.349.446c1.422-1.015 3.337-1.063 5.062-.766c.807.14 1.526.346 2.055.525L25.21 16.9h-6.36L15.754 6.804l.03.01c1.658.603 3.972.7 6.732-.956zM22 22c2.726 0 5.196-.545 7-1.43V40c0 1.657-3.134 3-7 3s-7-1.343-7-3V20.57c1.804.885 4.275 1.43 7 1.43m4 6c-3.205.61-4.969.63-8 0v6.165c3.094.9 4.881 1 8 0z" clip-rule="evenodd"/></g></symbol>
+<symbol id="clinic" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M19 6a6 6 0 0 1 5.653 3.985H42.5V12.5L38 15.532V40h3a1 1 0 1 1 0 2h-3v.015H10V42H7a1 1 0 1 1 0-2h3V15.497l-4-3.03V9.984h7.347A6 6 0 0 1 19 6m1 5V9h-2v2h-2v2h2v2h2v-2h2v-2zm14 13v16h-8V24zm-13 0h-7v7h7z" clip-rule="evenodd"/></symbol>
+</svg>
+
+<div class="bar"><div class="in">
+ <a href="tel:+18583308749">(858) 330-8749</a>
+ <a href="mailto:Mend3d.lab@gmail.com">Mend3d.lab@gmail.com</a>
+</div></div>
+<header class="top"><div class="in">
+ <a class="logo" href="#home"><b>Mend3d</b></a>
+ <nav aria-label="Main"><ul><li><a href="#impact">Impact</a></li><li><a href="#stethoscope">The stethoscope</a></li><li><a href="#field">In the field</a></li><li><a href="#stories">Stories</a></li></ul></nav>
+ <div class="acts"><a class="btn ghost" href="#contact">Request stethoscopes</a><a class="btn" href="#donate">Donate</a></div>
+</div></header>
+
+<main id="home">
+<section>
+ <img class="photo" src="img/team.webp" alt="International Medical Relief volunteers and local team members gathered outside a school building" fetchpriority="high">
+ <div class="in open">
+  <div class="panel"><h1>We print stethoscopes for clinics that need them</h1><p>Mend3d gives 3D-printed stethoscopes away for free. International Medical Relief carries them to clinics abroad.</p><a class="btn" href="#contact">Request stethoscopes</a><a class="plain" href="#field">See them in the field</a></div>
+  <ul class="proof">
+   <li><span><b>Best Overall Social Innovation</b><br>Jacobs Teen Innovation Challenge</span></li>
+   <li><span><b>Built on a peer-reviewed design</b><br>The open-source Glia stethoscope</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="scene"><span id="impact"></span><div class="stage">
+ <canvas aria-hidden="true"></canvas>
+ <h2 class="t0">From a 3D printer to four countries.</h2>
+ <p class="beat"><b>The diaphragm is a 0.45 mm PVC sheet.</b> It carried sound best of the three materials we tested.</p>
+ <p class="beat r"><b>18% better acoustic quality</b> than the open-source design we started with.</p>
+ <p class="beat"><b>The head is solid black PETG.</b> Those ridges are print layers, each 0.16 mm thick.</p>
+ <p class="beat"><b><span class="num">65</span> durometer silicone.</b> The tubing carries the sound from here to your ears.</p>
+ <p class="beat r"><b>Firm enough not to collapse in your hand.</b> Soft enough to bend and wear comfortably.</p>
+ <p class="beat r"><b>The Y-piece splits the sound to both ears.</b> We curved the joint and reinforced the middle.</p>
+ <p class="beat"><b>The spring has eight-sided holes.</b> Round ones collapsed during printing.</p>
+ <p class="beat"><b>A nurse helped shape the ear tubes.</b> A doctor's feedback set their angle.</p>
+ <p class="beat"><b>The ends fit better ear tips.</b> The original design used a cheaper kind.</p>
+ <img class="still" src="img/fly-tall/379.webp" alt="The complete Mend3d stethoscope, modeled in 3D" loading="lazy">
+ <h3 class="cap">What we've made and sent so far</h3>
+ <dl class="stats">
+  <div><dt>stethoscopes sent to hospitals in the Democratic Republic of Congo</dt><dd>150</dd></div>
+  <div><dt>splints sent to Ukraine</dt><dd>2,000</dd></div>
+  <div><dt>countries reached: DR Congo, Ukraine, Cambodia and Honduras</dt><dd>4</dd></div>
+  <div><dt>stethoscopes printed for us by MAGLab</dt><dd>57</dd></div>
+  <div><dt>stethoscopes assembled and ready to go</dt><dd>200</dd></div>
+  <div><dt>more stethoscopes in assembly</dt><dd>300</dd></div>
+ </dl>
+</div></section>
+
+<section class="band kit" id="stethoscope"><div class="in">
+ <h2>A stethoscope made on a 3D printer</h2>
+ <div class="split">
+  <img src="img/stethoscope.webp" alt="The Mend3d stethoscope: black printed chest piece and headset with clear silicone tubing" loading="lazy">
+  <div class="feats">
+   <div><svg class="i" aria-hidden="true"><use href="#scope"/></svg><div><h3>Proven starting point</h3><p>We began with the open-source Glia stethoscope, which was validated in a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5851543/">peer-reviewed study</a>.</p></div></div>
+   <div><svg class="i" aria-hidden="true"><use href="#ear"/></svg><div><h3>Clearer sound</h3><p>Our changes raised acoustic quality 18% over that baseline. Local nurses helped us make it more comfortable.</p></div></div>
+   <div><svg class="i" aria-hidden="true"><use href="#wipes"/></svg><div><h3>Easy to clean</h3><p>It stands up to 70% isopropyl alcohol and chemical sanitizing wipes between patients.</p></div></div>
+   <div><svg class="i" aria-hidden="true"><use href="#clinic"/></svg><div><h3>Free to clinics</h3><p>Donated materials cover what each one costs to make, so clinics pay nothing for them.</p></div></div>
+  </div>
+ </div>
+ <dl class="spec">
+  <div><dt>Body</dt><dd>High-density PETG, 3D-printed</dd></div>
+  <div><dt>Tubing</dt><dd>Pure silicone, 65 durometer</dd></div>
+  <div><dt>Diaphragm</dt><dd>PVC sheet</dd></div>
+  <div><dt>Made for</dt><dd>Mobile health vans, community health fairs, street medicine, frontline screening and field triage</dd></div>
+ </dl>
+</div></section>
+
+<section class="docs">
+ <img src="img/exam-hero.webp" alt="A volunteer listens to a patient's chest with a 3D-printed stethoscope" loading="lazy">
+ <div>
+  <h2>What doctors say</h2>
+  <figure><blockquote>“[The stethoscope performance] far exceeds what is needed for basic diagnostics (e.g. checking blood pressure and listening to breath sounds).”</blockquote><figcaption>Dr. Hafez Azadeh, GCA Anesthesia</figcaption></figure>
+  <figure><blockquote>“Acoustically comparable to industry-grade stethoscopes often costing over $100.”</blockquote><figcaption>Dr. Akbar Rhaman, UCSD Health</figcaption></figure>
+  <p class="note" id="heal">Mend3d includes HEAL by The Clueless, a project of a <a href="https://www.thecluelessftc.org">student robotics team</a> in San Diego.</p>
+ </div>
+</section>
+
+<section class="band" id="field"><div class="in">
+ <h2>In the field</h2><p class="lede">Our stethoscopes on mission with International Medical Relief.</p>
+ <div class="tiles">
+  <figure class="film"><video controls muted playsinline preload="none" poster="img/clinic-still.webp" src="img/clinic.mp4" aria-label="Silent video of two clinicians examining a patient with Mend3d stethoscopes"></video><figcaption>Two clinicians, one patient, two of our stethoscopes</figcaption></figure>
+  <figure class="wide"><a href="img/exam.webp"><img src="img/exam.webp" alt="A volunteer in an orange IMR shirt examines a seated patient" loading="lazy"></a><figcaption>Listening to a patient's chest</figcaption></figure>
+  <figure class="wide"><a href="img/volunteers.webp"><img src="img/volunteers.webp" alt="Two smiling IMR volunteers in blue scrubs at a clinic in Cambodia" loading="lazy"></a><figcaption>IMR volunteers in Cambodia</figcaption></figure>
+  <figure><a href="img/exam-back.webp"><img src="img/exam-back.webp" alt="Two clinicians listen to a patient's back at the same time" style="object-position:50% 15%" loading="lazy"></a><figcaption>Two sets of ears on one patient</figcaption></figure>
+  <figure><a href="img/trying-on.webp"><img src="img/trying-on.webp" alt="A team member in an orange IMR shirt wears a Mend3d stethoscope" style="object-position:50% 65%" loading="lazy"></a><figcaption>Ready for clinic</figcaption></figure>
+  <figure><a href="img/two-staff.webp"><img src="img/two-staff.webp" alt="Two clinic staff in blue polo shirts hold their new stethoscopes" style="object-position:50% 10%" loading="lazy"></a><figcaption>New stethoscopes, new owners</figcaption></figure>
+  <figure><a href="img/consult.webp"><img src="img/consult.webp" alt="A clinician with a Mend3d stethoscope talks with a patient across a desk" loading="lazy"></a><figcaption>Talking with a patient</figcaption></figure>
+  <figure><a href="img/exam-back-close.webp"><img src="img/exam-back-close.webp" alt="Close view of a clinician listening to a patient's back" style="object-position:50% 20%" loading="lazy"></a><figcaption>Listening for breath sounds</figcaption></figure>
+  <figure><a href="img/school.webp"><img src="img/school.webp" alt="A student tries on a Mend3d stethoscope at an IMR event" style="object-position:50% 60%" loading="lazy"></a><figcaption>Trying one on at an IMR event</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band kit" id="stories"><div class="in">
+ <div class="credit"><h2>Stories from the field</h2><a href="https://internationalmedicalrelief.org/"><img src="img/imr-logo.webp" alt="International Medical Relief"></a></div>
+ <div class="cards">
+  <article><img src="img/health-center.webp" alt="Four health center staff in Cambodia wearing Mend3d stethoscopes" style="object-position:50% 60%" loading="lazy"><p class="place">Cambodia</p><h3>Our stethoscopes reach a new team</h3><p>IMR passed them to a medical physician who serves UYFC in Cambodia and the Gulf of Thailand.</p></article>
+  <article><img src="img/clinic-table.webp" alt="A clinician wearing a Mend3d stethoscope reviews notes with IMR volunteers" loading="lazy"><p class="place">Cambodia</p><h3>Local staff and IMR, side by side</h3><p>Clinicians wore the stethoscopes while working through patient notes with IMR volunteers.</p></article>
+  <article><img src="img/honduras.webp" alt="Two nurses in Honduras hold Mend3d stethoscopes" style="object-position:50% 45%" loading="lazy"><p class="place">Honduras</p><h3>The last two find a home</h3><p>IMR gave the final two stethoscopes from our first shipment to two nurses in Honduras.</p></article>
+ </div>
+</div></section>
+
+<section class="band"><div class="in two">
+ <div id="next"><h2>Where IMR may go next</h2>
+  <ul class="list"><li><b>Poland and Belgium</b>, caring for Ukrainians</li><li><b>Bolivia</b></li><li><b>Guatemala</b></li><li><b>Peru</b></li><li><b>Ecuador</b></li></ul>
+  <p>We're printing a larger batch and haven't set how many will go on each mission. <a href="https://internationalmedicalrelief.org/missions/">See IMR's missions</a></p></div>
+ <div><h2>Who we've talked with</h2>
+  <ul class="list">
+   <li><p class="row"><b>International Medical Relief</b><span>Delivered</span></p><p>Our first shipment went out with IMR to Cambodia and Honduras. We're planning a follow-up meeting.</p></li>
+   <li><p class="row"><b>Global Links</b><span>Samples received</span></p><p>We proposed 50 stethoscopes and 200 splints, and sent one of each as samples. The larger distribution isn't going ahead.</p></li>
+   <li><p class="row"><b>Brother's Brother Foundation</b><span>Not yet confirmed</span></p><p>We offered two stethoscopes as a small shipment for review.</p></li>
+  </ul></div>
+</div></section>
+
+<section class="band donate" id="donate"><div class="in two">
+ <div><h2>Help us make the next one</h2><p class="lede">Clinics never pay for our stethoscopes. Your donation helps us print more and send them where they're needed.</p>
+  <!-- DONATION LINK: replace this mailto with your donation page when you have one -->
+  <a class="btn" href="mailto:Mend3d.lab@gmail.com?subject=Donation">Email us to donate</a></div>
+ <ul class="list">
+  <li><b>Give money</b><p>It goes toward materials and shipping.</p></li>
+  <li><b>Give materials</b><p>We use PETG filament, silicone tubing and PVC sheet.</p></li>
+  <li><b>Give printer time</b><p>MAGLab has printed 57 stethoscopes for us. If you have a 3D printer, you can help too.</p></li>
+ </ul>
+</div></section>
+
+<section class="band ask" id="contact"><div class="in">
+ <h2>Request stethoscopes for your clinic</h2>
+ <ol class="steps">
+  <li><h3>Tell us what you need</h3><p>Email or call with who you serve and how many stethoscopes you'd like.</p></li>
+  <li><h3>We set yours aside</h3><p>We agree on a number with you and pack them. The stethoscopes are free.</p></li>
+  <li><h3>We get them to you</h3><p>By hand in Greater San Diego and North County, or shipped. We ask that you cover shipping if you can.</p></li>
+ </ol>
+ <a class="btn" href="mailto:Mend3d.lab@gmail.com?subject=Stethoscope%20request">Email Mend3d.lab@gmail.com</a><a class="tel" href="tel:+18583308749">Call (858) 330-8749</a>
+</div></section>
+</main>
+
+<footer><div class="in">
+ <p><b>Mend3d</b><br>Free 3D-printed stethoscopes from San Diego, California.</p>
+ <p>Mend3d and International Medical Relief are independent organizations.</p>
+</div></footer>
+<script>
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const root=document.documentElement,$=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+ root.classList.add('live');
+ const N=380,END=.9,scene=$('.scene'),stage=$('.stage'),head=$('.top'),canvas=$('.stage canvas'),ctx=canvas.getContext('2d'),cap=$('.cap'),nums=$('.scene .stats'),tall=matchMedia('(max-width:700px),(max-aspect-ratio:5/4)'),frames=[];
+ const fit=()=>root.style.setProperty('--top',head.offsetHeight+'px');fit();addEventListener('resize',fit);
+ const ease=(p,a,b)=>{const t=Math.min(1,Math.max(0,(p-a)/(b-a)));return t*t*(3-2*t)};
+ const set=tall.matches?'fly-tall':'fly';canvas.width=tall.matches?800:1600;canvas.height=1000;
+ // what shows when, as a share of the flight (1 = last frame): fade in from-to, fade out from-to
+ const times=[[.075,.095,.135,.15],[.16,.18,.21,.23],[.275,.295,.32,.335],[.385,.405,.46,.48],[.505,.525,.57,.59],[.595,.615,.645,.66],[.67,.685,.715,.735],[.755,.77,.81,.825],[.835,.85,.885,.905]];
+ const cues=[[$('.t0'),-1,0,.02,.05],...$$('.beat').map((e,i)=>[e,...times[i]]),[cap,1,1.04,9,10],
+  ...$$('.scene .stats div').map((e,i)=>[e,1+i%3*.02,1.05+i%3*.02,9,10])];
+ let cur=-1,drawn=-1,raf=0,last=0;
+ const draw=i=>{while(i>0&&!frames[i]?.naturalWidth)i--;if(i!==drawn&&frames[i]?.naturalWidth){ctx.drawImage(frames[i],0,0);drawn=i}};
+ const tick=now=>{
+  const r=scene.getBoundingClientRect(),goal=Math.min(1,Math.max(0,(head.offsetHeight-r.top)/(r.height-stage.offsetHeight)));
+  cur=cur<0?goal:cur+(goal-cur)*(1-Math.exp((last-now)/110));last=now; // glide toward the scroll position, same speed at any frame rate
+  const t=cur/END;draw(Math.round(Math.min(1,t)*(N-1)));
+  const s=ease(t,.95,1.03),H=stage.offsetHeight;
+  if(tall.matches){ // the stethoscope ends up between the caption and the numbers
+   const a=cap.offsetTop+cap.offsetHeight,b=nums.offsetTop;
+   canvas.style.transform=`translateY(${s*((a+b)/2-H/2)}px) scale(${1-s*(1-(b-a-16)/H)})`
+  }else canvas.style.transform=`translateY(${s*4}%) scale(${1-s*.14})`;
+  for(const[e,a,b,c,f]of cues){const i=ease(t,a,b),o=ease(t,c,f);e.style.opacity=i*(1-o);e.style.transform=`translateY(${(1-i)*24-o*24}px)`}
+  raf=requestAnimationFrame(tick)};
+ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting)raf=requestAnimationFrame(tick)}).observe(scene);
+ new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();
+  // every 8th frame first, so the flight plays roughly while the rest loads
+  for(const step of[0,4,2,6,1,3,5,7])for(let i=step;i<N;i+=8){frames[i]=new Image;frames[i].src=`img/${set}/${String(i).padStart(3,'0')}.webp`}},{rootMargin:'100% 0px'}).observe(scene);
+ const rise=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rise.unobserve(e.target)}}),{threshold:.15});
+ $$('#stethoscope h2,#stethoscope .split>img,.feats>div,.spec').forEach(e=>{e.classList.add('rise');rise.observe(e)});
+}
+</script>
+</body>
+</html>
