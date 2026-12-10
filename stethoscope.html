@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The stethoscope | Mend3d</title>
+<meta name="description" content="How the Mend3d stethoscope is designed, printed and tested, and our impact to date.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<div class="bar"><div class="in">
+ <a href="tel:+18583308749">(858) 330-8749</a>
+ <a href="mailto:Mend3d.lab@gmail.com">Mend3d.lab@gmail.com</a>
+</div></div>
+<header class="top"><div class="in">
+ <a class="logo" href="./"><b>Mend3d</b></a>
+ <nav aria-label="Main"><ul><li><a href="stethoscope.html" aria-current="page">The stethoscope</a></li><li><a href="field.html">In the field</a></li><li><a href="stories.html">Stories</a></li><li><a href="team.html">Team</a></li></ul></nav>
+ <div class="acts"><a class="btn ghost" href="contact.html">Request stethoscopes</a><a class="btn" href="donate.html">Donate</a></div>
+</div></header>
+
+<main>
+<section class="scene"><span id="impact"></span><div class="stage">
+ <canvas aria-hidden="true"></canvas>
+ <h1 class="t0">From a 3D printer to four countries.</h1>
+ <p class="beat"><b>0.45 mm PVC diaphragm.</b> Selected for the best acoustic performance of three materials tested.</p>
+ <p class="beat"><b>18% better acoustic quality.</b> Measured against the open-source Glia design.</p>
+ <p class="beat"><b>Solid PETG chest piece.</b> Printed at 100% infill in 0.16 mm layers.</p>
+ <p class="beat"><b>65 durometer silicone.</b> Firm enough to resist collapse, flexible enough for comfortable wear.</p>
+ <p class="beat"><b>Reinforced Y-piece.</b> A curved junction with a strengthened center directs sound to both ears.</p>
+ <p class="beat"><b>Octagonal spring openings.</b> These replaced circular openings, which collapsed during printing.</p>
+ <p class="beat"><b>Ear tubes refined with clinicians.</b> A nurse guided the shape, and a physician's feedback determined the angle.</p>
+ <p class="beat"><b>Upgraded ear tips.</b> Redesigned tube ends accept higher-quality tips than the original design.</p>
+ <img class="still" src="img/fly-tall/379.webp" alt="The complete Mend3d stethoscope, modeled in 3D" loading="lazy">
+ <h3 class="cap">Our impact to date</h3>
+ <dl class="stats">
+  <div><dt>stethoscopes sent to hospitals in the Democratic Republic of Congo</dt><dd>150</dd></div>
+  <div><dt>splints sent to Ukraine</dt><dd>2,000</dd></div>
+  <div><dt>countries reached: DR Congo, Ukraine, Cambodia and Honduras</dt><dd>4</dd></div>
+  <div><dt>stethoscopes printed by MAGLab</dt><dd>57</dd></div>
+  <div><dt>stethoscopes assembled and ready for distribution</dt><dd>200</dd></div>
+  <div><dt>stethoscopes assembled, currently in distribution</dt><dd>300</dd></div>
+ </dl>
+</div></section>
+
+<section class="docs">
+ <img src="img/exam-hero.webp" alt="A volunteer listens to a patient's chest with a 3D-printed stethoscope" loading="lazy">
+ <div>
+  <h2>What doctors say</h2>
+  <figure><blockquote>“[The stethoscope performance] far exceeds what is needed for basic diagnostics (e.g. checking blood pressure and listening to breath sounds).”</blockquote><figcaption>Dr. Hafez Azadeh, GCA Anesthesia</figcaption></figure>
+  <figure><blockquote>“Acoustically comparable to industry-grade stethoscopes often costing over $100.”</blockquote><figcaption>Dr. Akbar Rhaman, UCSD Health</figcaption></figure>
+  <p class="note" id="heal">Mend3d includes HEAL by The Clueless, a project of a <a href="https://www.thecluelessftc.org">student robotics team</a> in San Diego.</p>
+ </div>
+</section>
+
+<section class="band kit" id="stethoscope"><div class="in">
+ <h2>A stethoscope made on a 3D printer</h2>
+ <div class="split">
+  <img src="img/stethoscope.webp" alt="The Mend3d stethoscope: black printed chest piece and headset with clear silicone tubing" loading="lazy">
+  <div class="feats">
+   <div><svg class="i" aria-hidden="true"><use href="#scope"/></svg><div><h3>Proven starting point</h3><p>We began with the open-source Glia stethoscope, which was validated in a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5851543/">peer-reviewed study</a>.</p></div></div>
+   <div><svg class="i" aria-hidden="true"><use href="#ear"/></svg><div><h3>Clearer sound</h3><p>Our changes raised acoustic quality 18% over that baseline. Local nurses helped us make it more comfortable.</p></div></div>
+   <div><svg class="i" aria-hidden="true"><use href="#wipes"/></svg><div><h3>Easy to clean</h3><p>It stands up to 70% isopropyl alcohol and chemical sanitizing wipes between patients.</p></div></div>
+   <div><svg class="i" aria-hidden="true"><use href="#clinic"/></svg><div><h3>Free to clinics</h3><p>Donated materials cover what each one costs to make, so clinics pay nothing for them.</p></div></div>
+  </div>
+ </div>
+ <dl class="spec">
+  <div><dt>Body</dt><dd>High-density PETG, 3D-printed</dd></div>
+  <div><dt>Tubing</dt><dd>Pure silicone, 65 durometer</dd></div>
+  <div><dt>Diaphragm</dt><dd>PVC sheet</dd></div>
+  <div><dt>Made for</dt><dd>Mobile health vans, community health fairs, street medicine, frontline screening and field triage</dd></div>
+ </dl>
+</div></section>
+</main>
+
+<footer><div class="in">
+ <p><b>Mend3d</b><br>Free 3D-printed stethoscopes from San Diego, California.</p>
+ <p>Mend3d and International Medical Relief are independent organizations.</p>
+</div></footer>
+<script>
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const root=document.documentElement,$=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+ root.classList.add('live');
+ const N=380,END=.9,scene=$('.scene'),stage=$('.stage'),head=$('.top'),canvas=$('.stage canvas'),ctx=canvas.getContext('2d'),cap=$('.cap'),nums=$('.scene .stats'),tall=matchMedia('(max-width:700px),(max-aspect-ratio:5/4)'),frames=[];
+ const fit=()=>root.style.setProperty('--top',head.offsetHeight+'px');fit();addEventListener('resize',fit);
+ const ease=(p,a,b)=>{const t=Math.min(1,Math.max(0,(p-a)/(b-a)));return t*t*(3-2*t)};
+ const set=tall.matches?'fly-tall':'fly';canvas.width=tall.matches?800:1600;canvas.height=1000;
+ // what shows when, as a share of the flight (1 = last frame): fade in from-to, fade out from-to
+ const times=[[.085,.105,.15,.165],[.175,.195,.23,.245],[.29,.305,.345,.36],[.425,.445,.505,.53],[.64,.66,.69,.705],[.725,.745,.77,.785],[.8,.815,.838,.85],[.865,.88,.905,.918]];
+ const cues=[[$('.t0'),-1,0,.02,.05],...$$('.beat').map((e,i)=>[e,...times[i]]),[cap,1,1.04,9,10],
+  ...$$('.scene .stats div').map((e,i)=>[e,1+i%3*.02,1.05+i%3*.02,9,10])];
+ let cur=-1,drawn=-1,raf=0,last=0;
+ const ready=i=>frames[i]?.complete&&frames[i].naturalWidth;
+ const draw=f=>{let i=Math.floor(f),a=f-i;while(i>0&&!ready(i)){i--;a=0}
+  if(!ready(i)||Math.abs(i+a-drawn)<.02)return;
+  ctx.globalAlpha=1;ctx.drawImage(frames[i],0,0);if(a>.02&&ready(i+1)){ctx.globalAlpha=a;ctx.drawImage(frames[i+1],0,0)}drawn=i+a};
+ const tick=now=>{
+  const r=scene.getBoundingClientRect(),at=Math.min(1,Math.max(0,(head.offsetHeight-r.top)/(r.height-stage.offsetHeight))),goal=at<END?Math.round(at/END*(N-1))/(N-1)*END:at;
+  cur=cur<0?goal:cur+(goal-cur)*(1-Math.exp((last-now)/140));if(Math.abs(goal-cur)<1e-5)cur=goal;last=now; // glide toward the scroll position, same speed at any frame rate
+  const t=cur/END;draw(Math.min(1,t)*(N-1));
+  const s=ease(t,.95,1.03),H=stage.offsetHeight;
+  if(tall.matches){ // the stethoscope ends up between the caption and the numbers
+   const a=cap.offsetTop+cap.offsetHeight,b=nums.offsetTop;
+   canvas.style.transform=`translateY(${s*((a+b)/2-H/2)}px) scale(${1-s*(1-(b-a-16)/H)})`
+  }else canvas.style.transform=`translateY(${s*4}%) scale(${1-s*.14})`;
+  for(const[e,a,b,c,f]of cues){const i=ease(t,a,b),o=ease(t,c,f);e.style.opacity=i*(1-o);e.style.transform=`translateY(${(1-i)*20-o*20}px)`}
+  raf=requestAnimationFrame(tick)};
+ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting)raf=requestAnimationFrame(tick)}).observe(scene);
+ new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();
+  // every 8th frame first, so the flight plays roughly while the rest loads
+  for(const step of[0,4,2,6,1,3,5,7])for(let i=step;i<N;i+=8){frames[i]=new Image;frames[i].src=`img/${set}/${String(i).padStart(3,'0')}.webp`}},{rootMargin:'100% 0px'}).observe(scene);
+ const rise=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rise.unobserve(e.target)}}),{threshold:.15});
+ $$('#stethoscope h2,#stethoscope .split>img,.feats>div,.spec').forEach(e=>{e.classList.add('rise');rise.observe(e)});
+}
+</script>
+</body>
+</html>
