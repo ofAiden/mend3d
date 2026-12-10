@@ -152,6 +152,11 @@ a{color:var(--rust);font-weight:600}
 .list b{color:var(--navy)}
 .list .row{display:flex;justify-content:space-between;gap:16px}
 .list .row span{color:var(--rust);font-weight:600;text-align:right;flex:none}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-top:36px}
+.team li{display:flex;align-items:center;gap:18px;padding:22px;background:#fff;border-radius:6px}
+.team .mono{display:grid;place-items:center;width:64px;height:64px;flex:none;border-radius:50%;background:var(--navy);color:#fff;font-size:22px;font-weight:700;letter-spacing:.02em}
+.team h3{margin:0;font-size:20px}
+.team p{margin:2px 0 0}
 
 .ask{background:var(--orange);color:var(--navy)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:40px 0 44px}
@@ -220,7 +225,7 @@ footer b,footer a{color:#fff}
 </div></div>
 <header class="top"><div class="in">
  <a class="logo" href="#home"><b>Mend3d</b></a>
- <nav aria-label="Main"><ul><li><a href="#impact">Impact</a></li><li><a href="#stethoscope">The stethoscope</a></li><li><a href="#field">In the field</a></li><li><a href="#stories">Stories</a></li></ul></nav>
+ <nav aria-label="Main"><ul><li><a href="#impact">Impact</a></li><li><a href="#stethoscope">The stethoscope</a></li><li><a href="#field">In the field</a></li><li><a href="#stories">Stories</a></li><li><a href="#team">Team</a></li></ul></nav>
  <div class="acts"><a class="btn ghost" href="#contact">Request stethoscopes</a><a class="btn" href="#donate">Donate</a></div>
 </div></header>
 
@@ -322,6 +327,14 @@ footer b,footer a{color:#fff}
    <li><p class="row"><b>Global Links</b><span>Samples received</span></p><p>We proposed 50 stethoscopes and 200 splints, and sent one of each as samples. The larger distribution isn't going ahead.</p></li>
    <li><p class="row"><b>Brother's Brother Foundation</b><span>Not yet confirmed</span></p><p>We offered two stethoscopes as a small shipment for review.</p></li>
   </ul></div>
+</div></section>
+
+<section class="band kit" id="team"><div class="in">
+ <h2>Our team</h2><p class="lede">Mend3d is run by students in San Diego.</p>
+ <ul class="team">
+  <li><span class="mono" aria-hidden="true">AL</span><div><h3>Aiden Lee</h3><p>Co-founder</p></div></li>
+  <li><span class="mono" aria-hidden="true">AP</span><div><h3>Avi Patel</h3><p>Co-founder</p></div></li>
+ </ul>
 </div></section>
 
 <section class="band donate" id="donate"><div class="in two">
